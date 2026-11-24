@@ -1,0 +1,3037 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poster &amp; Slide Colour Palettes</title>
+    <style>
+      :root {
+        --font-sans:
+          "anthropic-sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+          Roboto, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+        --font-voice: "anthropic-serif", ui-serif, Georgia, "Times New Roman", serif;
+        --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #f9f9f7;
+        color: #20201f;
+        font-family: var(--font-sans);
+      }
+
+      .page {
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 24px;
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      section {
+        margin-bottom: 36px;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #52514e;
+      }
+
+      /* Shared grid and captions */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .panel .name {
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .panel .desc {
+        margin-top: 2px;
+        font-size: 12px;
+        color: #6d6b67;
+      }
+
+      .panel .hex {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 4px;
+        margin-top: 4px;
+        font-size: 11px;
+        color: #6d6b67;
+      }
+
+      .hex-chip {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin: 0;
+        padding: 2px 4px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background: none;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      .hex-chip:hover,
+      .hex-chip:focus-visible {
+        border-color: #d9d7d2;
+        background: #f2f1ed;
+        color: #20201f;
+        outline: none;
+      }
+
+      .hex-chip .chip-box {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        background: var(--c);
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 14%);
+      }
+
+      .hex-label {
+        margin-left: 2px;
+        color: #8a8882;
+      }
+
+      .hex-chip::after {
+        content: attr(data-tip);
+        position: absolute;
+        bottom: calc(100% + 9px);
+        left: 50%;
+        z-index: 20;
+        padding: 5px 9px;
+        border: 1px solid rgb(0 0 0 / 8%);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 86%);
+        box-shadow: 0 6px 16px rgb(20 20 19 / 14%);
+        color: #20201f;
+        font-family: var(--font-sans);
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.3;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translate(-50%, 2px);
+        pointer-events: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition:
+          opacity 0.12s ease,
+          transform 0.12s ease;
+      }
+
+      .hex-chip::before {
+        content: "";
+        position: absolute;
+        bottom: calc(100% + 5px);
+        left: 50%;
+        z-index: 21;
+        width: 8px;
+        height: 8px;
+        border-right: 1px solid rgb(0 0 0 / 8%);
+        border-bottom: 1px solid rgb(0 0 0 / 8%);
+        background: rgb(255 255 255 / 86%);
+        opacity: 0;
+        transform: translate(-50%, 2px) rotate(45deg);
+        pointer-events: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition:
+          opacity 0.12s ease,
+          transform 0.12s ease;
+      }
+
+      .hex-chip:hover::after,
+      .hex-chip:focus-visible::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .hex-chip:hover::before,
+      .hex-chip:focus-visible::before {
+        opacity: 1;
+        transform: translate(-50%, 0) rotate(45deg);
+      }
+
+      /* Original type roles: serif for display, sans for body, mono for colour values */
+      .acad .title,
+      .acad .num,
+      .slide .stitle.display,
+      .slide .bignum.display {
+        font-family: var(--font-voice);
+      }
+
+      .panel .hex,
+      .swatch {
+        font-family: var(--font-mono);
+      }
+
+      /* 1. Vivid mini posters */
+      .mini {
+        aspect-ratio: 3 / 4;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      .mini .kicker {
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+
+      .mini .title {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .mini .stats {
+        display: flex;
+        gap: 8px;
+      }
+
+      .mini .stat {
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .mini .stat-a {
+        flex: 1.2;
+        background: var(--a);
+        color: var(--ai);
+      }
+
+      .mini .stat-b {
+        flex: 1;
+        background: var(--b);
+        color: var(--bi);
+      }
+
+      .mini .num {
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .mini .unit {
+        font-size: 11px;
+        margin-top: 4px;
+      }
+
+      .mini .bars {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+      }
+
+      .mini .bars div {
+        flex: 1;
+        background: var(--b);
+        border-radius: 4px 4px 0 0;
+      }
+
+      .mini .bars div:last-child {
+        background: var(--a);
+      }
+
+      .mini .rule {
+        height: 2px;
+        background: currentColor;
+      }
+
+      .mini .source {
+        font-size: 11px;
+      }
+
+      /* 2. Academic minimal mini posters */
+      .acad {
+        aspect-ratio: 3 / 4;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+        border: 1px solid #e7e6e1;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .acad .kicker {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: var(--a);
+      }
+
+      .acad .title {
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .acad .accent-rule {
+        width: 36px;
+        height: 2px;
+        background: var(--a);
+      }
+
+      .acad .stats {
+        display: flex;
+        gap: 14px;
+      }
+
+      .acad .stats > div {
+        flex: 1;
+      }
+
+      .acad .num {
+        font-size: 30px;
+        line-height: 1;
+        color: var(--a);
+      }
+
+      .acad .unit {
+        font-size: 11px;
+        margin-top: 4px;
+      }
+
+      .acad .note {
+        padding: 8px;
+        border-radius: 4px;
+        background: var(--tint);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .acad .bars {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .acad .bars div {
+        flex: 1;
+        background: var(--mid);
+      }
+
+      .acad .bars div:last-child {
+        background: var(--a);
+      }
+
+      .acad .source {
+        font-size: 11px;
+      }
+
+      /* 3. CityU academic posters */
+      .grid-cityu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 16px;
+      }
+
+      .cityu {
+        position: relative;
+        aspect-ratio: 1 / 1.414;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px;
+        border: 1px solid #e7e6e1;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--ink);
+        overflow: hidden;
+      }
+
+      .cityu .stripe {
+        display: flex;
+        height: 6px;
+        margin: -18px -18px 14px;
+      }
+
+      .cityu .stripe div {
+        flex: 1;
+      }
+
+      .cityu .head {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .cityu .head-main {
+        flex: 1;
+      }
+
+      .cityu .ctitle {
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--a);
+      }
+
+      .cityu .authors {
+        margin-top: 6px;
+        font-size: 11px;
+      }
+
+      .cityu .logo {
+        flex: none;
+        width: 64px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed var(--mid);
+        font-size: 11px;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .cityu .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .cityu .ch {
+        margin-bottom: 6px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--a);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--a);
+      }
+
+      .cityu .ctext {
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .cityu .step {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 5px;
+        font-size: 11px;
+      }
+
+      .cityu .step .n {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--a);
+        color: #fff;
+        font-size: 11px;
+      }
+
+      .cityu .results {
+        display: flex;
+        gap: 14px;
+      }
+
+      .cityu .chart {
+        flex: 1.5;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cityu .cchart {
+        height: 110px;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .cityu .cchart div {
+        flex: 1;
+        background: var(--mid);
+      }
+
+      .cityu .cchart div:last-child {
+        background: var(--a);
+      }
+
+      .cityu .weeks {
+        display: flex;
+        gap: 6px;
+        margin-top: 3px;
+      }
+
+      .cityu .weeks div {
+        flex: 1;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .cityu .kpis {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .cityu .kpi {
+        padding: 8px;
+        border-radius: 4px;
+        background: var(--tint);
+      }
+
+      .cityu .knum {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--a);
+      }
+
+      .cityu .klabel {
+        margin-top: 3px;
+        font-size: 11px;
+      }
+
+      .cityu .conclusion {
+        padding: 8px 10px;
+        border-left: 4px solid var(--a);
+        background: var(--tint);
+      }
+
+      .cityu .conclusion-title {
+        margin-bottom: 3px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--a);
+      }
+
+      .cityu .cfoot {
+        margin: auto -18px -18px;
+        display: flex;
+        justify-content: space-between;
+        padding: 7px 10px;
+        background: var(--a);
+        color: #fff;
+        font-size: 11px;
+      }
+
+      /* 4 / 5. Slides */
+      .slide {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        display: flex;
+        flex-direction: column;
+        padding: 14px 16px;
+        border: 1px solid #e7e6e1;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        overflow: hidden;
+      }
+
+      .slide .side {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        background: var(--a);
+      }
+
+      .slide .stripe {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 5px;
+        display: flex;
+      }
+
+      .slide .stripe div {
+        flex: 1;
+      }
+
+      .slide .stitle {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.25;
+      }
+
+      .slide .stitle.display {
+        font-weight: 400;
+      }
+
+      .slide .stitle.accent {
+        color: var(--a);
+      }
+
+      .slide .kicker {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        color: var(--a);
+      }
+
+      .slide .rule {
+        width: 32px;
+        height: 2px;
+        margin: 6px 0;
+        background: var(--a);
+      }
+
+      .slide .small {
+        font-size: 11px;
+      }
+
+      .slide .small.accent {
+        color: var(--a);
+      }
+
+      .slide .cover-body {
+        margin: auto 0 auto 8px;
+      }
+
+      .slide .points-row {
+        flex: 1;
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .slide .points {
+        flex: 1.3;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .slide .point {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .slide .point span {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        background: var(--a);
+      }
+
+      .slide .statbox {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        background: var(--tint);
+      }
+
+      .slide .bignum {
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--a);
+      }
+
+      .slide .bignum.display {
+        font-weight: 400;
+        font-size: 30px;
+      }
+
+      .slide .statlabel {
+        margin-top: 4px;
+        font-size: 11px;
+      }
+
+      .slide .chart-row {
+        flex: 1;
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .slide .barchart {
+        flex: 1.5;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .slide .barchart div {
+        flex: 1;
+        background: var(--mid);
+      }
+
+      .slide .barchart div:last-child {
+        background: var(--a);
+      }
+
+      .slide .note {
+        flex: 1;
+        align-self: center;
+        padding: 8px;
+        border-radius: 4px;
+        background: var(--tint);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .slide .end {
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .slide .end .rule {
+        margin: 8px 0;
+      }
+
+      /* CityU academic posters as mini posters */
+      .cmini {
+        display: flex;
+        flex-direction: column;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+        border: 1px solid #e7e6e1;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .cmini .stripe {
+        display: flex;
+        flex: none;
+        height: 4px;
+      }
+
+      .cmini .stripe div {
+        flex: 1;
+      }
+
+      .cmini .cbody {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px;
+      }
+
+      .cmini .kicker {
+        font-size: 10px;
+        letter-spacing: 1px;
+        color: var(--a);
+      }
+
+      .cmini .title {
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--a);
+      }
+
+      .cmini .accent-rule {
+        width: 32px;
+        height: 2px;
+        background: var(--a);
+      }
+
+      .cmini .stats {
+        display: flex;
+        gap: 12px;
+      }
+
+      .cmini .stats > div {
+        flex: 1;
+      }
+
+      .cmini .num {
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--a);
+      }
+
+      .cmini .unit {
+        margin-top: 4px;
+        font-size: 10px;
+      }
+
+      .cmini .bars {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .cmini .bars div {
+        flex: 1;
+        background: var(--mid);
+      }
+
+      .cmini .bars div:last-child {
+        background: var(--a);
+      }
+
+      .cmini .cfoot {
+        flex: none;
+        padding: 6px 10px;
+        background: var(--a);
+        color: #fff;
+        font-size: 9px;
+        text-align: center;
+      }
+
+      /* Slides stacked 1 × 4 inside one mini card */
+      .slide-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .slide-stack .slide {
+        padding: 8px 10px;
+        border-radius: 4px;
+      }
+
+      .slide-stack .stitle {
+        font-size: 11px;
+      }
+
+      .slide-stack .cover-body .stitle,
+      .slide-stack .end .stitle {
+        font-size: 13px;
+      }
+
+      .slide-stack .kicker {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+      }
+
+      .slide-stack .rule {
+        width: 18px;
+        margin: 4px 0;
+      }
+
+      .slide-stack .small {
+        font-size: 7px;
+      }
+
+      .slide-stack .cover-body {
+        margin-left: 6px;
+      }
+
+      .slide-stack .side {
+        width: 4px;
+      }
+
+      .slide-stack .stripe {
+        height: 3px;
+      }
+
+      .slide-stack .points-row,
+      .slide-stack .chart-row {
+        gap: 6px;
+        margin-top: 2px;
+      }
+
+      .slide-stack .points {
+        gap: 3px;
+      }
+
+      .slide-stack .point {
+        gap: 3px;
+        font-size: 7px;
+      }
+
+      .slide-stack .point span {
+        width: 3px;
+        height: 3px;
+      }
+
+      .slide-stack .bignum {
+        font-size: 16px;
+      }
+
+      .slide-stack .bignum.display {
+        font-size: 18px;
+      }
+
+      .slide-stack .statlabel {
+        margin-top: 2px;
+        font-size: 7px;
+      }
+
+      .slide-stack .barchart {
+        gap: 3px;
+      }
+
+      .slide-stack .note {
+        padding: 4px;
+        font-size: 7px;
+        line-height: 1.35;
+      }
+
+      .slide-stack .end .rule {
+        margin: 4px 0;
+      }
+
+      /* 6. Accessible palettes */
+      .pal {
+        margin-bottom: 18px;
+      }
+
+      .pal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .pal-name {
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .pal-desc {
+        font-size: 13px;
+        color: #6d6b67;
+      }
+
+      .pal-bar {
+        display: flex;
+        border: 1px solid #e7e6e1;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .swatch {
+        flex: 1;
+        height: 76px;
+        display: flex;
+        align-items: flex-end;
+        padding: 8px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Poster &amp; Slide Colour Palettes</h1>
+
+      <section>
+        <h2>Vivid Palettes · Mini Posters</h2>
+        <div class="grid">
+          <article class="panel">
+            <div
+              class="mini"
+              style="
+                --bg: #eef2ff;
+                --ink: #1b2559;
+                --a: #4c5bd4;
+                --ai: #ffffff;
+                --b: #ff9e80;
+                --bi: #1b2559;
+              "
+            >
+              <div class="kicker">SUSTAINABILITY 2026</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="stats">
+                <div class="stat stat-a">
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div class="stat stat-b">
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 85%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="rule"></div>
+              <div class="source">Source: Student Union survey</div>
+            </div>
+            <div class="name">Misty Blue + Peach</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#1B2559"
+                data-tip="Click to copy"
+                aria-label="Copy #1B2559"
+              >
+                <span class="chip-box" style="--c: #1b2559"></span>#1B2559</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#4C5BD4"
+                data-tip="Click to copy"
+                aria-label="Copy #4C5BD4"
+              >
+                <span class="chip-box" style="--c: #4c5bd4"></span>#4C5BD4</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FF9E80"
+                data-tip="Click to copy"
+                aria-label="Copy #FF9E80"
+              >
+                <span class="chip-box" style="--c: #ff9e80"></span>#FF9E80</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#EEF2FF"
+                data-tip="Click to copy"
+                aria-label="Copy #EEF2FF"
+              >
+                <span class="chip-box" style="--c: #eef2ff"></span>#EEF2FF
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="mini"
+              style="
+                --bg: #14342b;
+                --ink: #f7f3e3;
+                --a: #d8f36a;
+                --ai: #14342b;
+                --b: #7fd1ae;
+                --bi: #14342b;
+              "
+            >
+              <div class="kicker">SUSTAINABILITY 2026</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="stats">
+                <div class="stat stat-a">
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div class="stat stat-b">
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 85%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="rule"></div>
+              <div class="source">Source: Student Union survey</div>
+            </div>
+            <div class="name">Avocado Green + Lime</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#14342B"
+                data-tip="Click to copy"
+                aria-label="Copy #14342B"
+              >
+                <span class="chip-box" style="--c: #14342b"></span>#14342B</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#D8F36A"
+                data-tip="Click to copy"
+                aria-label="Copy #D8F36A"
+              >
+                <span class="chip-box" style="--c: #d8f36a"></span>#D8F36A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7FD1AE"
+                data-tip="Click to copy"
+                aria-label="Copy #7FD1AE"
+              >
+                <span class="chip-box" style="--c: #7fd1ae"></span>#7FD1AE</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F7F3E3"
+                data-tip="Click to copy"
+                aria-label="Copy #F7F3E3"
+              >
+                <span class="chip-box" style="--c: #f7f3e3"></span>#F7F3E3
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="mini"
+              style="
+                --bg: #2a1650;
+                --ink: #ffffff;
+                --a: #ff9bd2;
+                --ai: #2a1650;
+                --b: #ffd66b;
+                --bi: #2a1650;
+              "
+            >
+              <div class="kicker">SUSTAINABILITY 2026</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="stats">
+                <div class="stat stat-a">
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div class="stat stat-b">
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 85%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="rule"></div>
+              <div class="source">Source: Student Union survey</div>
+            </div>
+            <div class="name">Grape, Pink &amp; Butter</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#2A1650"
+                data-tip="Click to copy"
+                aria-label="Copy #2A1650"
+              >
+                <span class="chip-box" style="--c: #2a1650"></span>#2A1650</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FF9BD2"
+                data-tip="Click to copy"
+                aria-label="Copy #FF9BD2"
+              >
+                <span class="chip-box" style="--c: #ff9bd2"></span>#FF9BD2</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FFD66B"
+                data-tip="Click to copy"
+                aria-label="Copy #FFD66B"
+              >
+                <span class="chip-box" style="--c: #ffd66b"></span>#FFD66B</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="mini"
+              style="
+                --bg: #fbf5e9;
+                --ink: #161616;
+                --a: #d63a24;
+                --ai: #ffffff;
+                --b: #161616;
+                --bi: #fbf5e9;
+              "
+            >
+              <div class="kicker">SUSTAINABILITY 2026</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="stats">
+                <div class="stat stat-a">
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div class="stat stat-b">
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 85%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="rule"></div>
+              <div class="source">Source: Student Union survey</div>
+            </div>
+            <div class="name">Cream, Ink &amp; Tomato</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#161616"
+                data-tip="Click to copy"
+                aria-label="Copy #161616"
+              >
+                <span class="chip-box" style="--c: #161616"></span>#161616</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#D63A24"
+                data-tip="Click to copy"
+                aria-label="Copy #D63A24"
+              >
+                <span class="chip-box" style="--c: #d63a24"></span>#D63A24</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FBF5E9"
+                data-tip="Click to copy"
+                aria-label="Copy #FBF5E9"
+              >
+                <span class="chip-box" style="--c: #fbf5e9"></span>#FBF5E9
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="mini"
+              style="
+                --bg: #f3ebdd;
+                --ink: #0b3c49;
+                --a: #0b3c49;
+                --ai: #f3ebdd;
+                --b: #f4a259;
+                --bi: #0b3c49;
+              "
+            >
+              <div class="kicker">SUSTAINABILITY 2026</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="stats">
+                <div class="stat stat-a">
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div class="stat stat-b">
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 65%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 85%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="rule"></div>
+              <div class="source">Source: Student Union survey</div>
+            </div>
+            <div class="name">Ocean Teal, Sand &amp; Apricot</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#0B3C49"
+                data-tip="Click to copy"
+                aria-label="Copy #0B3C49"
+              >
+                <span class="chip-box" style="--c: #0b3c49"></span>#0B3C49</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F4A259"
+                data-tip="Click to copy"
+                aria-label="Copy #F4A259"
+              >
+                <span class="chip-box" style="--c: #f4a259"></span>#F4A259</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F3EBDD"
+                data-tip="Click to copy"
+                aria-label="Copy #F3EBDD"
+              >
+                <span class="chip-box" style="--c: #f3ebdd"></span>#F3EBDD
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Academic Minimal · Mini Posters</h2>
+        <div class="grid">
+          <article class="panel">
+            <div class="acad" style="--ink: #1a1a1a; --a: #1f4e79; --mid: #7a94af; --tint: #e3e9f0">
+              <div class="kicker">RESEARCH POSTER</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="accent-rule"></div>
+              <div class="stats">
+                <div>
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div>
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="note">Conclusion: dormitory sorting sharply raised recycling.</div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 60%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 80%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="source">Source: Student Union survey, 2026</div>
+            </div>
+            <div class="name">Academic Blue</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1F4E79"
+                data-tip="Click to copy"
+                aria-label="Copy #1F4E79"
+              >
+                <span class="chip-box" style="--c: #1f4e79"></span>#1F4E79</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7A94AF"
+                data-tip="Click to copy"
+                aria-label="Copy #7A94AF"
+              >
+                <span class="chip-box" style="--c: #7a94af"></span>#7A94AF
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="acad" style="--ink: #222222; --a: #8c1d2f; --mid: #8f857c; --tint: #f0ebe6">
+              <div class="kicker">RESEARCH POSTER</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="accent-rule"></div>
+              <div class="stats">
+                <div>
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div>
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="note">Conclusion: dormitory sorting sharply raised recycling.</div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 60%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 80%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="source">Source: Student Union survey, 2026</div>
+            </div>
+            <div class="name">Burgundy</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#222222"
+                data-tip="Click to copy"
+                aria-label="Copy #222222"
+              >
+                <span class="chip-box" style="--c: #222222"></span>#222222</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8C1D2F"
+                data-tip="Click to copy"
+                aria-label="Copy #8C1D2F"
+              >
+                <span class="chip-box" style="--c: #8c1d2f"></span>#8C1D2F</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8F857C"
+                data-tip="Click to copy"
+                aria-label="Copy #8F857C"
+              >
+                <span class="chip-box" style="--c: #8f857c"></span>#8F857C
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="acad" style="--ink: #1f2a27; --a: #2f5d50; --mid: #6f9486; --tint: #e3ece8">
+              <div class="kicker">RESEARCH POSTER</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="accent-rule"></div>
+              <div class="stats">
+                <div>
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div>
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="note">Conclusion: dormitory sorting sharply raised recycling.</div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 60%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 80%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="source">Source: Student Union survey, 2026</div>
+            </div>
+            <div class="name">Turquoise Green</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1F2A27"
+                data-tip="Click to copy"
+                aria-label="Copy #1F2A27"
+              >
+                <span class="chip-box" style="--c: #1f2a27"></span>#1F2A27</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#2F5D50"
+                data-tip="Click to copy"
+                aria-label="Copy #2F5D50"
+              >
+                <span class="chip-box" style="--c: #2f5d50"></span>#2F5D50</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#6F9486"
+                data-tip="Click to copy"
+                aria-label="Copy #6F9486"
+              >
+                <span class="chip-box" style="--c: #6f9486"></span>#6F9486
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="acad" style="--ink: #161616; --a: #1d4ed8; --mid: #8a8f98; --tint: #eef1f6">
+              <div class="kicker">RESEARCH POSTER</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="accent-rule"></div>
+              <div class="stats">
+                <div>
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div>
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="note">Conclusion: dormitory sorting sharply raised recycling.</div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 60%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 80%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="source">Source: Student Union survey, 2026</div>
+            </div>
+            <div class="name">Cobalt Blue</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#161616"
+                data-tip="Click to copy"
+                aria-label="Copy #161616"
+              >
+                <span class="chip-box" style="--c: #161616"></span>#161616</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1D4ED8"
+                data-tip="Click to copy"
+                aria-label="Copy #1D4ED8"
+              >
+                <span class="chip-box" style="--c: #1d4ed8"></span>#1D4ED8</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8A8F98"
+                data-tip="Click to copy"
+                aria-label="Copy #8A8F98"
+              >
+                <span class="chip-box" style="--c: #8a8f98"></span>#8A8F98
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="acad" style="--ink: #1b2b3a; --a: #3e5c76; --mid: #7f93a6; --tint: #e9d9ae">
+              <div class="kicker">RESEARCH POSTER</div>
+              <div class="title">Campus Carbon<br />Reduction Report</div>
+              <div class="accent-rule"></div>
+              <div class="stats">
+                <div>
+                  <div class="num">78%</div>
+                  <div class="unit">willing to join</div>
+                </div>
+                <div>
+                  <div class="num">3x</div>
+                  <div class="unit">recycling growth</div>
+                </div>
+              </div>
+              <div class="note">Conclusion: dormitory sorting sharply raised recycling.</div>
+              <div class="bars">
+                <div style="height: 40%"></div>
+                <div style="height: 60%"></div>
+                <div style="height: 50%"></div>
+                <div style="height: 80%"></div>
+                <div style="height: 100%"></div>
+              </div>
+              <div class="source">Source: Student Union survey, 2026</div>
+            </div>
+            <div class="name">Blue Grey + Antique Gold</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1B2B3A"
+                data-tip="Click to copy"
+                aria-label="Copy #1B2B3A"
+              >
+                <span class="chip-box" style="--c: #1b2b3a"></span>#1B2B3A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#3E5C76"
+                data-tip="Click to copy"
+                aria-label="Copy #3E5C76"
+              >
+                <span class="chip-box" style="--c: #3e5c76"></span>#3E5C76</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7F93A6"
+                data-tip="Click to copy"
+                aria-label="Copy #7F93A6"
+              >
+                <span class="chip-box" style="--c: #7f93a6"></span>#7F93A6
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>CityU Style · Academic Posters</h2>
+        <div class="grid">
+          <article class="panel">
+            <div
+              class="cmini"
+              style="--ink: #1a1a1a; --a: #c00000; --mid: #9a8f8d; --tint: #f7e9e7"
+            >
+              <div class="cbody">
+                <div class="kicker">CITYU RESEARCH POSTER</div>
+                <div class="title">How Campus Recycling Tripled</div>
+                <div class="accent-rule"></div>
+                <div class="stats">
+                  <div>
+                    <div class="num">3x</div>
+                    <div class="unit">recycling growth</div>
+                  </div>
+                  <div>
+                    <div class="num">78%</div>
+                    <div class="unit">willing to join</div>
+                  </div>
+                </div>
+                <div class="bars">
+                  <div style="height: 30%"></div>
+                  <div style="height: 42%"></div>
+                  <div style="height: 50%"></div>
+                  <div style="height: 68%"></div>
+                  <div style="height: 92%"></div>
+                </div>
+              </div>
+              <div class="cfoot">City University of Hong Kong</div>
+            </div>
+            <div class="name">A · CityU Red</div>
+            <div class="desc">Closest to the template title colour — official and steady</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C00000"
+                data-tip="Click to copy"
+                aria-label="Copy #C00000"
+              >
+                <span class="chip-box" style="--c: #c00000"></span>#C00000</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#9A8F8D"
+                data-tip="Click to copy"
+                aria-label="Copy #9A8F8D"
+              >
+                <span class="chip-box" style="--c: #9a8f8d"></span>#9A8F8D</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F7E9E7"
+                data-tip="Click to copy"
+                aria-label="Copy #F7E9E7"
+              >
+                <span class="chip-box" style="--c: #f7e9e7"></span>#F7E9E7
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="cmini"
+              style="--ink: #1a1a1a; --a: #9e1b1e; --mid: #e8672f; --tint: #fff1e6"
+            >
+              <div class="stripe">
+                <div style="background: #e8672f"></div>
+                <div style="background: #c8195a"></div>
+                <div style="background: #7a1670"></div>
+              </div>
+              <div class="cbody">
+                <div class="kicker">CITYU RESEARCH POSTER</div>
+                <div class="title">How Campus Recycling Tripled</div>
+                <div class="accent-rule"></div>
+                <div class="stats">
+                  <div>
+                    <div class="num">3x</div>
+                    <div class="unit">recycling growth</div>
+                  </div>
+                  <div>
+                    <div class="num">78%</div>
+                    <div class="unit">willing to join</div>
+                  </div>
+                </div>
+                <div class="bars">
+                  <div style="height: 30%"></div>
+                  <div style="height: 42%"></div>
+                  <div style="height: 50%"></div>
+                  <div style="height: 68%"></div>
+                  <div style="height: 92%"></div>
+                </div>
+              </div>
+              <div class="cfoot">City University of Hong Kong</div>
+            </div>
+            <div class="name">B · Red + Gradient Accents</div>
+            <div class="desc">
+              Red-led, with the logo's orange, magenta and purple as small accents
+            </div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#9E1B1E"
+                data-tip="Click to copy"
+                aria-label="Copy #9E1B1E"
+              >
+                <span class="chip-box" style="--c: #9e1b1e"></span>#9E1B1E</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#E8672F"
+                data-tip="Click to copy"
+                aria-label="Copy #E8672F"
+              >
+                <span class="chip-box" style="--c: #e8672f"></span>#E8672F</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FFF1E6"
+                data-tip="Click to copy"
+                aria-label="Copy #FFF1E6"
+              >
+                <span class="chip-box" style="--c: #fff1e6"></span>#FFF1E6</button
+              ><span class="hex-label">accents</span
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C8195A"
+                data-tip="Click to copy"
+                aria-label="Copy #C8195A"
+              >
+                <span class="chip-box" style="--c: #c8195a"></span>#C8195A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7A1670"
+                data-tip="Click to copy"
+                aria-label="Copy #7A1670"
+              >
+                <span class="chip-box" style="--c: #7a1670"></span>#7A1670
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="cmini"
+              style="--ink: #1a1a1a; --a: #7a1670; --mid: #c8195a; --tint: #f6e8f3"
+            >
+              <div class="cbody">
+                <div class="kicker">CITYU RESEARCH POSTER</div>
+                <div class="title">How Campus Recycling Tripled</div>
+                <div class="accent-rule"></div>
+                <div class="stats">
+                  <div>
+                    <div class="num">3x</div>
+                    <div class="unit">recycling growth</div>
+                  </div>
+                  <div>
+                    <div class="num">78%</div>
+                    <div class="unit">willing to join</div>
+                  </div>
+                </div>
+                <div class="bars">
+                  <div style="height: 30%"></div>
+                  <div style="height: 42%"></div>
+                  <div style="height: 50%"></div>
+                  <div style="height: 68%"></div>
+                  <div style="height: 92%"></div>
+                </div>
+              </div>
+              <div class="cfoot">City University of Hong Kong</div>
+            </div>
+            <div class="name">C · Berry Purple</div>
+            <div class="desc">Draws the magenta and purple from the logo — more modern</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7A1670"
+                data-tip="Click to copy"
+                aria-label="Copy #7A1670"
+              >
+                <span class="chip-box" style="--c: #7a1670"></span>#7A1670</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C8195A"
+                data-tip="Click to copy"
+                aria-label="Copy #C8195A"
+              >
+                <span class="chip-box" style="--c: #c8195a"></span>#C8195A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F6E8F3"
+                data-tip="Click to copy"
+                aria-label="Copy #F6E8F3"
+              >
+                <span class="chip-box" style="--c: #f6e8f3"></span>#F6E8F3
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="cmini"
+              style="--ink: #1a1a1a; --a: #c00000; --mid: #8a8f98; --tint: #f2f2f2"
+            >
+              <div class="cbody">
+                <div class="kicker">CITYU RESEARCH POSTER</div>
+                <div class="title">How Campus Recycling Tripled</div>
+                <div class="accent-rule"></div>
+                <div class="stats">
+                  <div>
+                    <div class="num">3x</div>
+                    <div class="unit">recycling growth</div>
+                  </div>
+                  <div>
+                    <div class="num">78%</div>
+                    <div class="unit">willing to join</div>
+                  </div>
+                </div>
+                <div class="bars">
+                  <div style="height: 30%"></div>
+                  <div style="height: 42%"></div>
+                  <div style="height: 50%"></div>
+                  <div style="height: 68%"></div>
+                  <div style="height: 92%"></div>
+                </div>
+              </div>
+              <div class="cfoot">City University of Hong Kong</div>
+            </div>
+            <div class="name">D · Minimal Grey + CityU Red</div>
+            <div class="desc">Most restrained: grey-black dominant, with a single touch of red</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C00000"
+                data-tip="Click to copy"
+                aria-label="Copy #C00000"
+              >
+                <span class="chip-box" style="--c: #c00000"></span>#C00000</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8A8F98"
+                data-tip="Click to copy"
+                aria-label="Copy #8A8F98"
+              >
+                <span class="chip-box" style="--c: #8a8f98"></span>#8A8F98</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F2F2F2"
+                data-tip="Click to copy"
+                aria-label="Copy #F2F2F2"
+              >
+                <span class="chip-box" style="--c: #f2f2f2"></span>#F2F2F2
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Academic Minimal · Slides</h2>
+        <div class="grid">
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1a1a1a; --a: #1f4e79; --mid: #7a94af; --tint: #e3e9f0"
+            >
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #1f4e79; --mid: #7a94af; --tint: #e3e9f0"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="kicker">SUSTAINABILITY 2026</div>
+                  <div class="stitle display">Campus Carbon Reduction Report</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · School of Environment</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #1f4e79; --mid: #7a94af; --tint: #e3e9f0"
+              >
+                <div class="stitle display">Three Key Actions</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Sorting bins in dormitories</div>
+                    <div class="point"><span></span>Volunteer supervision shifts</div>
+                    <div class="point"><span></span>Weekly recycling data display</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum display">78%</div>
+                    <div class="statlabel">willing to join</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #1f4e79; --mid: #7a94af; --tint: #e3e9f0"
+              >
+                <div class="stitle display">Recycling volume rises monthly</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">October was 3× June — the largest increase.</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #1f4e79; --mid: #7a94af; --tint: #e3e9f0"
+              >
+                <div class="end">
+                  <div class="stitle display">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@university.edu</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">Academic Blue</div>
+
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1F4E79"
+                data-tip="Click to copy"
+                aria-label="Copy #1F4E79"
+              >
+                <span class="chip-box" style="--c: #1f4e79"></span>#1F4E79</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7A94AF"
+                data-tip="Click to copy"
+                aria-label="Copy #7A94AF"
+              >
+                <span class="chip-box" style="--c: #7a94af"></span>#7A94AF
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #222222; --a: #8c1d2f; --mid: #8f857c; --tint: #f0ebe6"
+            >
+              <div
+                class="slide"
+                style="--ink: #222222; --a: #8c1d2f; --mid: #8f857c; --tint: #f0ebe6"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="kicker">SUSTAINABILITY 2026</div>
+                  <div class="stitle display">Campus Carbon Reduction Report</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · School of Environment</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #222222; --a: #8c1d2f; --mid: #8f857c; --tint: #f0ebe6"
+              >
+                <div class="stitle display">Three Key Actions</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Sorting bins in dormitories</div>
+                    <div class="point"><span></span>Volunteer supervision shifts</div>
+                    <div class="point"><span></span>Weekly recycling data display</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum display">78%</div>
+                    <div class="statlabel">willing to join</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #222222; --a: #8c1d2f; --mid: #8f857c; --tint: #f0ebe6"
+              >
+                <div class="stitle display">Recycling volume rises monthly</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">October was 3× June — the largest increase.</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #222222; --a: #8c1d2f; --mid: #8f857c; --tint: #f0ebe6"
+              >
+                <div class="end">
+                  <div class="stitle display">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@university.edu</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">Burgundy</div>
+
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#222222"
+                data-tip="Click to copy"
+                aria-label="Copy #222222"
+              >
+                <span class="chip-box" style="--c: #222222"></span>#222222</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8C1D2F"
+                data-tip="Click to copy"
+                aria-label="Copy #8C1D2F"
+              >
+                <span class="chip-box" style="--c: #8c1d2f"></span>#8C1D2F</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8F857C"
+                data-tip="Click to copy"
+                aria-label="Copy #8F857C"
+              >
+                <span class="chip-box" style="--c: #8f857c"></span>#8F857C
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1f2a27; --a: #2f5d50; --mid: #6f9486; --tint: #e3ece8"
+            >
+              <div
+                class="slide"
+                style="--ink: #1f2a27; --a: #2f5d50; --mid: #6f9486; --tint: #e3ece8"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="kicker">SUSTAINABILITY 2026</div>
+                  <div class="stitle display">Campus Carbon Reduction Report</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · School of Environment</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1f2a27; --a: #2f5d50; --mid: #6f9486; --tint: #e3ece8"
+              >
+                <div class="stitle display">Three Key Actions</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Sorting bins in dormitories</div>
+                    <div class="point"><span></span>Volunteer supervision shifts</div>
+                    <div class="point"><span></span>Weekly recycling data display</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum display">78%</div>
+                    <div class="statlabel">willing to join</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1f2a27; --a: #2f5d50; --mid: #6f9486; --tint: #e3ece8"
+              >
+                <div class="stitle display">Recycling volume rises monthly</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">October was 3× June — the largest increase.</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1f2a27; --a: #2f5d50; --mid: #6f9486; --tint: #e3ece8"
+              >
+                <div class="end">
+                  <div class="stitle display">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@university.edu</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">Turquoise Green</div>
+
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1F2A27"
+                data-tip="Click to copy"
+                aria-label="Copy #1F2A27"
+              >
+                <span class="chip-box" style="--c: #1f2a27"></span>#1F2A27</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#2F5D50"
+                data-tip="Click to copy"
+                aria-label="Copy #2F5D50"
+              >
+                <span class="chip-box" style="--c: #2f5d50"></span>#2F5D50</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#6F9486"
+                data-tip="Click to copy"
+                aria-label="Copy #6F9486"
+              >
+                <span class="chip-box" style="--c: #6f9486"></span>#6F9486
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #161616; --a: #1d4ed8; --mid: #8a8f98; --tint: #eef1f6"
+            >
+              <div
+                class="slide"
+                style="--ink: #161616; --a: #1d4ed8; --mid: #8a8f98; --tint: #eef1f6"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="kicker">SUSTAINABILITY 2026</div>
+                  <div class="stitle display">Campus Carbon Reduction Report</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · School of Environment</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #161616; --a: #1d4ed8; --mid: #8a8f98; --tint: #eef1f6"
+              >
+                <div class="stitle display">Three Key Actions</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Sorting bins in dormitories</div>
+                    <div class="point"><span></span>Volunteer supervision shifts</div>
+                    <div class="point"><span></span>Weekly recycling data display</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum display">78%</div>
+                    <div class="statlabel">willing to join</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #161616; --a: #1d4ed8; --mid: #8a8f98; --tint: #eef1f6"
+              >
+                <div class="stitle display">Recycling volume rises monthly</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">October was 3× June — the largest increase.</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #161616; --a: #1d4ed8; --mid: #8a8f98; --tint: #eef1f6"
+              >
+                <div class="end">
+                  <div class="stitle display">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@university.edu</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">Cobalt Blue</div>
+
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#161616"
+                data-tip="Click to copy"
+                aria-label="Copy #161616"
+              >
+                <span class="chip-box" style="--c: #161616"></span>#161616</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1D4ED8"
+                data-tip="Click to copy"
+                aria-label="Copy #1D4ED8"
+              >
+                <span class="chip-box" style="--c: #1d4ed8"></span>#1D4ED8</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8A8F98"
+                data-tip="Click to copy"
+                aria-label="Copy #8A8F98"
+              >
+                <span class="chip-box" style="--c: #8a8f98"></span>#8A8F98
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1b2b3a; --a: #3e5c76; --mid: #7f93a6; --tint: #e9d9ae"
+            >
+              <div
+                class="slide"
+                style="--ink: #1b2b3a; --a: #3e5c76; --mid: #7f93a6; --tint: #e9d9ae"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="kicker">SUSTAINABILITY 2026</div>
+                  <div class="stitle display">Campus Carbon Reduction Report</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · School of Environment</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1b2b3a; --a: #3e5c76; --mid: #7f93a6; --tint: #e9d9ae"
+              >
+                <div class="stitle display">Three Key Actions</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Sorting bins in dormitories</div>
+                    <div class="point"><span></span>Volunteer supervision shifts</div>
+                    <div class="point"><span></span>Weekly recycling data display</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum display">78%</div>
+                    <div class="statlabel">willing to join</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1b2b3a; --a: #3e5c76; --mid: #7f93a6; --tint: #e9d9ae"
+              >
+                <div class="stitle display">Recycling volume rises monthly</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">October was 3× June — the largest increase.</div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1b2b3a; --a: #3e5c76; --mid: #7f93a6; --tint: #e9d9ae"
+              >
+                <div class="end">
+                  <div class="stitle display">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@university.edu</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">Blue Grey + Antique Gold</div>
+
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1B2B3A"
+                data-tip="Click to copy"
+                aria-label="Copy #1B2B3A"
+              >
+                <span class="chip-box" style="--c: #1b2b3a"></span>#1B2B3A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#3E5C76"
+                data-tip="Click to copy"
+                aria-label="Copy #3E5C76"
+              >
+                <span class="chip-box" style="--c: #3e5c76"></span>#3E5C76</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7F93A6"
+                data-tip="Click to copy"
+                aria-label="Copy #7F93A6"
+              >
+                <span class="chip-box" style="--c: #7f93a6"></span>#7F93A6
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>CityU Style · Slides</h2>
+        <div class="grid">
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1a1a1a; --a: #c00000; --mid: #9a8f8d; --tint: #f7e9e7"
+            >
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #9a8f8d; --tint: #f7e9e7"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="stitle accent">Presentation Title</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · Course Name</div>
+                </div>
+                <div class="small accent">City University of Hong Kong</div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #9a8f8d; --tint: #f7e9e7"
+              >
+                <div class="stitle">Three Key Steps</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Define the research question</div>
+                    <div class="point"><span></span>Collect and analyse data</div>
+                    <div class="point"><span></span>Propose actionable recommendations</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum">78%</div>
+                    <div class="statlabel">respondents agree</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #9a8f8d; --tint: #f7e9e7"
+              >
+                <div class="stitle">Year-on-year growth</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">
+                    The latest year shows the largest increase and drives the overall trend.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #9a8f8d; --tint: #f7e9e7"
+              >
+                <div class="end">
+                  <div class="stitle accent">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@my.cityu.edu.hk</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">A · CityU Red</div>
+            <div class="desc">Closest to the template title colour — official and steady</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C00000"
+                data-tip="Click to copy"
+                aria-label="Copy #C00000"
+              >
+                <span class="chip-box" style="--c: #c00000"></span>#C00000</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#9A8F8D"
+                data-tip="Click to copy"
+                aria-label="Copy #9A8F8D"
+              >
+                <span class="chip-box" style="--c: #9a8f8d"></span>#9A8F8D</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F7E9E7"
+                data-tip="Click to copy"
+                aria-label="Copy #F7E9E7"
+              >
+                <span class="chip-box" style="--c: #f7e9e7"></span>#F7E9E7
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1a1a1a; --a: #9e1b1e; --mid: #e8672f; --tint: #fff1e6"
+            >
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #9e1b1e; --mid: #e8672f; --tint: #fff1e6"
+              >
+                <div class="stripe">
+                  <div style="background: #e8672f"></div>
+                  <div style="background: #c8195a"></div>
+                  <div style="background: #7a1670"></div>
+                </div>
+                <div class="cover-body">
+                  <div class="stitle accent">Presentation Title</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · Course Name</div>
+                </div>
+                <div class="small accent">City University of Hong Kong</div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #9e1b1e; --mid: #e8672f; --tint: #fff1e6"
+              >
+                <div class="stripe">
+                  <div style="background: #e8672f"></div>
+                  <div style="background: #c8195a"></div>
+                  <div style="background: #7a1670"></div>
+                </div>
+                <div class="stitle">Three Key Steps</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Define the research question</div>
+                    <div class="point"><span></span>Collect and analyse data</div>
+                    <div class="point"><span></span>Propose actionable recommendations</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum">78%</div>
+                    <div class="statlabel">respondents agree</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #9e1b1e; --mid: #e8672f; --tint: #fff1e6"
+              >
+                <div class="stripe">
+                  <div style="background: #e8672f"></div>
+                  <div style="background: #c8195a"></div>
+                  <div style="background: #7a1670"></div>
+                </div>
+                <div class="stitle">Year-on-year growth</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">
+                    The latest year shows the largest increase and drives the overall trend.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #9e1b1e; --mid: #e8672f; --tint: #fff1e6"
+              >
+                <div class="stripe">
+                  <div style="background: #e8672f"></div>
+                  <div style="background: #c8195a"></div>
+                  <div style="background: #7a1670"></div>
+                </div>
+                <div class="end">
+                  <div class="stitle accent">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@my.cityu.edu.hk</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">B · Red + Gradient Accents</div>
+            <div class="desc">
+              Red-led, with the logo's orange, magenta and purple as small accents
+            </div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#9E1B1E"
+                data-tip="Click to copy"
+                aria-label="Copy #9E1B1E"
+              >
+                <span class="chip-box" style="--c: #9e1b1e"></span>#9E1B1E</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#E8672F"
+                data-tip="Click to copy"
+                aria-label="Copy #E8672F"
+              >
+                <span class="chip-box" style="--c: #e8672f"></span>#E8672F</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#FFF1E6"
+                data-tip="Click to copy"
+                aria-label="Copy #FFF1E6"
+              >
+                <span class="chip-box" style="--c: #fff1e6"></span>#FFF1E6</button
+              ><span class="hex-label">accents</span
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C8195A"
+                data-tip="Click to copy"
+                aria-label="Copy #C8195A"
+              >
+                <span class="chip-box" style="--c: #c8195a"></span>#C8195A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7A1670"
+                data-tip="Click to copy"
+                aria-label="Copy #7A1670"
+              >
+                <span class="chip-box" style="--c: #7a1670"></span>#7A1670
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1a1a1a; --a: #7a1670; --mid: #c8195a; --tint: #f6e8f3"
+            >
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #7a1670; --mid: #c8195a; --tint: #f6e8f3"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="stitle accent">Presentation Title</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · Course Name</div>
+                </div>
+                <div class="small accent">City University of Hong Kong</div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #7a1670; --mid: #c8195a; --tint: #f6e8f3"
+              >
+                <div class="stitle">Three Key Steps</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Define the research question</div>
+                    <div class="point"><span></span>Collect and analyse data</div>
+                    <div class="point"><span></span>Propose actionable recommendations</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum">78%</div>
+                    <div class="statlabel">respondents agree</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #7a1670; --mid: #c8195a; --tint: #f6e8f3"
+              >
+                <div class="stitle">Year-on-year growth</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">
+                    The latest year shows the largest increase and drives the overall trend.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #7a1670; --mid: #c8195a; --tint: #f6e8f3"
+              >
+                <div class="end">
+                  <div class="stitle accent">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@my.cityu.edu.hk</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">C · Berry Purple</div>
+            <div class="desc">Draws the magenta and purple from the logo — more modern</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#7A1670"
+                data-tip="Click to copy"
+                aria-label="Copy #7A1670"
+              >
+                <span class="chip-box" style="--c: #7a1670"></span>#7A1670</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C8195A"
+                data-tip="Click to copy"
+                aria-label="Copy #C8195A"
+              >
+                <span class="chip-box" style="--c: #c8195a"></span>#C8195A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F6E8F3"
+                data-tip="Click to copy"
+                aria-label="Copy #F6E8F3"
+              >
+                <span class="chip-box" style="--c: #f6e8f3"></span>#F6E8F3
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <div
+              class="slide-stack"
+              style="--ink: #1a1a1a; --a: #c00000; --mid: #8a8f98; --tint: #f2f2f2"
+            >
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #8a8f98; --tint: #f2f2f2"
+              >
+                <div class="side"></div>
+                <div class="cover-body">
+                  <div class="stitle accent">Presentation Title</div>
+                  <div class="rule"></div>
+                  <div class="small">Presented by: Zhang San · Course Name</div>
+                </div>
+                <div class="small accent">City University of Hong Kong</div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #8a8f98; --tint: #f2f2f2"
+              >
+                <div class="stitle">Three Key Steps</div>
+                <div class="rule"></div>
+                <div class="points-row">
+                  <div class="points">
+                    <div class="point"><span></span>Define the research question</div>
+                    <div class="point"><span></span>Collect and analyse data</div>
+                    <div class="point"><span></span>Propose actionable recommendations</div>
+                  </div>
+                  <div class="statbox">
+                    <div class="bignum">78%</div>
+                    <div class="statlabel">respondents agree</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #8a8f98; --tint: #f2f2f2"
+              >
+                <div class="stitle">Year-on-year growth</div>
+                <div class="rule"></div>
+                <div class="chart-row">
+                  <div class="barchart">
+                    <div style="height: 35%"></div>
+                    <div style="height: 48%"></div>
+                    <div style="height: 55%"></div>
+                    <div style="height: 70%"></div>
+                    <div style="height: 92%"></div>
+                  </div>
+                  <div class="note">
+                    The latest year shows the largest increase and drives the overall trend.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="slide"
+                style="--ink: #1a1a1a; --a: #c00000; --mid: #8a8f98; --tint: #f2f2f2"
+              >
+                <div class="end">
+                  <div class="stitle accent">Thank You</div>
+                  <div class="rule"></div>
+                  <div class="small">zhangsan@my.cityu.edu.hk</div>
+                </div>
+              </div>
+            </div>
+            <div class="name">D · Minimal Grey + CityU Red</div>
+            <div class="desc">Most restrained: grey-black dominant, with a single touch of red</div>
+            <div class="hex">
+              <button
+                type="button"
+                class="hex-chip"
+                data-color="#FFFFFF"
+                data-tip="Click to copy"
+                aria-label="Copy #FFFFFF"
+              >
+                <span class="chip-box" style="--c: #ffffff"></span>#FFFFFF</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#1A1A1A"
+                data-tip="Click to copy"
+                aria-label="Copy #1A1A1A"
+              >
+                <span class="chip-box" style="--c: #1a1a1a"></span>#1A1A1A</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#C00000"
+                data-tip="Click to copy"
+                aria-label="Copy #C00000"
+              >
+                <span class="chip-box" style="--c: #c00000"></span>#C00000</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#8A8F98"
+                data-tip="Click to copy"
+                aria-label="Copy #8A8F98"
+              >
+                <span class="chip-box" style="--c: #8a8f98"></span>#8A8F98</button
+              ><button
+                type="button"
+                class="hex-chip"
+                data-color="#F2F2F2"
+                data-tip="Click to copy"
+                aria-label="Copy #F2F2F2"
+              >
+                <span class="chip-box" style="--c: #f2f2f2"></span>#F2F2F2
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Accessible Palettes</h2>
+        <div class="pal">
+          <div class="pal-head">
+            <span class="pal-name">1 Deep Sea Blue + Amber</span
+            ><span class="pal-desc">Academic and versatile</span>
+          </div>
+          <div class="pal-bar">
+            <div class="swatch" style="background: #14213d; color: #faf7f2">#14213D</div>
+            <div class="swatch" style="background: #faf7f2; color: #14213d">#FAF7F2</div>
+            <div class="swatch" style="background: #f2a541; color: #14213d">#F2A541</div>
+            <div class="swatch" style="background: #1f7a6f; color: #ffffff">#1F7A6F</div>
+            <div class="swatch" style="background: #d9e2ec; color: #14213d">#D9E2EC</div>
+          </div>
+        </div>
+        <div class="pal">
+          <div class="pal-head">
+            <span class="pal-name">2 Forest Green + Cream + Terracotta</span
+            ><span class="pal-desc">Nature, environment and humanities</span>
+          </div>
+          <div class="pal-bar">
+            <div class="swatch" style="background: #1f3d36; color: #f6f1e7">#1F3D36</div>
+            <div class="swatch" style="background: #f6f1e7; color: #1f3d36">#F6F1E7</div>
+            <div class="swatch" style="background: #b8472f; color: #ffffff">#B8472F</div>
+            <div class="swatch" style="background: #8daa91; color: #1f3d36">#8DAA91</div>
+            <div class="swatch" style="background: #e9dfc8; color: #1f3d36">#E9DFC8</div>
+          </div>
+        </div>
+        <div class="pal">
+          <div class="pal-head">
+            <span class="pal-name">3 Deep Purple + Mint (Dark Mode)</span
+            ><span class="pal-desc">Tech, design and presentation slides</span>
+          </div>
+          <div class="pal-bar">
+            <div class="swatch" style="background: #1e1b3a; color: #f4f1ff">#1E1B3A</div>
+            <div class="swatch" style="background: #3a3566; color: #f4f1ff">#3A3566</div>
+            <div class="swatch" style="background: #b79cff; color: #1e1b3a">#B79CFF</div>
+            <div class="swatch" style="background: #7ee0c3; color: #1e1b3a">#7EE0C3</div>
+            <div class="swatch" style="background: #f4f1ff; color: #1e1b3a">#F4F1FF</div>
+          </div>
+        </div>
+        <div class="pal">
+          <div class="pal-head">
+            <span class="pal-name">4 Warm Grey Minimal + Single Accent</span
+            ><span class="pal-desc">Data-heavy or text-heavy posters</span>
+          </div>
+          <div class="pal-bar">
+            <div class="swatch" style="background: #2b2b2b; color: #f5f5f2">#2B2B2B</div>
+            <div class="swatch" style="background: #f5f5f2; color: #2b2b2b">#F5F5F2</div>
+            <div class="swatch" style="background: #e8e6df; color: #2b2b2b">#E8E6DF</div>
+            <div class="swatch" style="background: #0b6e99; color: #ffffff">#0B6E99</div>
+            <div class="swatch" style="background: #c2410c; color: #ffffff">#C2410C</div>
+          </div>
+        </div>
+        <div class="pal">
+          <div class="pal-head">
+            <span class="pal-name">5 Colour-blind Friendly Data Colours (Okabe-Ito)</span
+            ><span class="pal-desc">Categorical data for charts and infographics</span>
+          </div>
+          <div class="pal-bar">
+            <div class="swatch" style="background: #0072b2; color: #ffffff">#0072B2</div>
+            <div class="swatch" style="background: #e69f00; color: #000000">#E69F00</div>
+            <div class="swatch" style="background: #009e73; color: #000000">#009E73</div>
+            <div class="swatch" style="background: #d55e00; color: #000000">#D55E00</div>
+            <div class="swatch" style="background: #56b4e9; color: #000000">#56B4E9</div>
+            <div class="swatch" style="background: #cc79a7; color: #000000">#CC79A7</div>
+            <div class="swatch" style="background: #f0e442; color: #000000">#F0E442</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      document.querySelectorAll(".hex-chip").forEach((chip) => {
+        chip.addEventListener("click", async () => {
+          const color = chip.dataset.color;
+          try {
+            await navigator.clipboard.writeText(color);
+          } catch {
+            const field = document.createElement("textarea");
+            field.value = color;
+            document.body.appendChild(field);
+            field.select();
+            document.execCommand("copy");
+            field.remove();
+          }
+          chip.dataset.tip = "Copied!";
+          setTimeout(() => (chip.dataset.tip = "Click to copy"), 1200);
+        });
+      });
+    </script>
+  </body>
+</html>
