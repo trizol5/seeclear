@@ -6,6 +6,7 @@ const backgroundColorInput = document.getElementById("background-color");
 const contrastRatioOutput = document.getElementById("contrast-ratio");
 const textColorValues = document.getElementById("text-color-values");
 const backgroundColorValues = document.getElementById("background-color-values");
+const gradientEndValues = document.getElementById("gradient-end-values");
 const aaNormalOutput = document.getElementById("aa-normal");
 const aaLargeOutput = document.getElementById("aa-large");
 const aaaOutput = document.getElementById("aaa");
@@ -44,7 +45,7 @@ function update() {
 
     showColorValues(textColorInput, textColorValues);
     showColorValues(backgroundColorInput, backgroundColorValues);
-    showColorValues(gradientEndInput, gradientEndValues)；
+    showColorValues(gradientEndInput, gradientEndValues);
     
     preview.style.color = textColor;
 
