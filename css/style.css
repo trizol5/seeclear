@@ -587,3 +587,18 @@ body:not(.homepage-page) .nav-links a:focus-visible {
     .game2-slider-panel { gap: 18px; }
 }
 
+    /* Game 3 centered layout without section panels */
+.game3-page #main {
+    width: min(1100px, calc(100% - 32px));
+    margin: 36px auto;
+    text-align: center;
+}
+
+.game3-page #poster { margin-inline: auto; }
+.game3-page #palette { justify-content: center; }
+.game3-page #next-block,
+.game3-page #retry { text-align: center; }
+
+@media (max-width: 600px) {
+    .game3-page #main { width: calc(100% - 24px); margin: 24px auto; }
+}
