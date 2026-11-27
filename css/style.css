@@ -726,7 +726,7 @@ body:not(.homepage-page) .nav-links a:focus-visible {
     max-height:60vh;
     width: auto;
 }
-
+#image-canvas[hidden] { display: none; }
 .checker-page #preview {
     width: min(760px, 100%);
     margin: 22px auto;
