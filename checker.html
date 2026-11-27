@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="checker-page">
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
         <h1>SeeClear</h1>
@@ -32,11 +32,17 @@
             <section class="checker-options" aria-label="Colour settings">
                 <div class="checker-control">
                     <label for="text-color">Text Color:</label>
-                    <input type="color" id="text-color" value="#777777">
+                    <div class="checker-color-field">
+                        <input type="color" id="text-color" value="#777777">
+                        <output id="text-color-values" class="checker-color-values"></output>
+                    </div>
                 </div>
                 <div class="checker-control">
                     <label for="background-color">Background Color:</label>
-                    <input type="color" id="background-color" value="#ffffff">
+                    <div class="checker-color-field">
+                        <input type="color" id="background-color" value="#ffffff">
+                        <output id="background-color-values" class="checker-color-values"></output>
+                    </div>
                 </div>
                 <div class="checker-control checker-gradient-toggle">
                     <label for="gradient-toggle">Background is gradient</label>
@@ -44,7 +50,10 @@
                 </div>
                 <div id="gradient-options" hidden>
                     <label for="gradient-end">End Color:</label>
-                    <input type="color" id="gradient-end" value="#000000">
+                    <div class="checker-color-field">
+                        <input type="color" id="gradient-end" value="#000000">
+                        <output id="gradient-end-values" class="checker-color-values"></output>
+                    </div>
                     <p>The background colour above is used as the gradient start.</p>
                 </div>
             </section>
@@ -55,30 +64,38 @@
                 <p id="file-error" role="alert"></p>
             </div>
         </div>
-        <p>Choose what to pick, then click on the image.</p>
-        <label for="pick-text">Text</label>
-        <input type="radio" id="pick-text" value="text" name="color-type" checked>
-        <label for="pick-background">Background</label>
-        <input type="radio" id="pick-background" value="background" name="color-type">
+        <div class="checker-pick-controls">
+            <p class="checker-pick-prompt">Choose what to pick, then click on the image.</p>
+            <div class="checker-pick-options">
+                <label for="pick-text"><input type="radio" id="pick-text" value="text" name="color-type" checked> Text</label>
+                <label for="pick-background"><input type="radio" id="pick-background" value="background" name="color-type"> Background</label>
+            </div>
+        </div>
         <canvas id="image-canvas"></canvas>
         <div id="preview">
             <p id="large-text">This is large text</p>
             <p>This is normal text</p>
         </div>
         <p id="contrast-ratio"></p>
-        <ul id="results">
-            <li id="aa-large"></li>
-            <li id="aa-normal"></li>
-            <li id="aaa"></li>
-        </ul>
-        <p id="suggestion">How to Create Accessible Documents for the Visually Impaired？</p>
-        <ul id="suggestion-detail">
-            <li>Ensure high color contrast</li>
-            <li>Do not rely on color alone to convey meaning</li>
-            <li>Establish a clear structural hierarchy</li>
-        </ul>
-        <span id="suggestion-swatch" role="img"></span>
-        <button id="apply-suggestion" hidden>Use this colour</button>
+        <section class="checker-results-panel" aria-label="Accessibility results">
+            <ul id="results">
+                <li id="aa-large"></li>
+                <li id="aa-normal"></li>
+                <li id="aaa"></li>
+            </ul>
+        </section>
+        <section class="checker-suggestion-panel">
+            <p id="suggestion">How to Create Accessible Documents for the Visually Impaired？</p>
+            <ul id="suggestion-detail">
+                <li>Ensure high color contrast</li>
+                <li>Do not rely on color alone to convey meaning</li>
+                <li>Establish a clear structural hierarchy</li>
+            </ul>
+            <div class="checker-suggestion-actions">
+                <span id="suggestion-swatch" role="img"></span>
+                <button id="apply-suggestion" hidden>Use this colour</button>
+            </div>
+        </section>
     </main>
     <footer>
         <p>PDF preview powered by <a href="https://mozilla.github.io/pdf.js/">PDF.js</a> (© Mozilla), licensed under the
