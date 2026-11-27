@@ -170,6 +170,9 @@ canvas{
     border: 1px solid #000;
     margin-left: 5px;
 }
+#suggestion-swatch[hidden] {
+    display: none;
+}
 footer{
     font-size: 14px;
     text-align: center;
@@ -720,6 +723,8 @@ body:not(.homepage-page) .nav-links a:focus-visible {
 .checker-page #image-canvas {
     display: block;
     margin: 0 auto 22px;
+    max-height:60vh;
+    width: auto;
 }
 
 .checker-page #preview {
@@ -744,6 +749,7 @@ body:not(.homepage-page) .nav-links a:focus-visible {
     border-radius: 12px;
     background: #f5f8fb;
     text-align: center;
+    box-sizing: border-box;
 }
 
 .checker-page #results {

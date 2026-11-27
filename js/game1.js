@@ -75,7 +75,6 @@ checkButton.addEventListener("click", function () {
     attempts++;
 
     history.appendChild(document.createElement("li")).textContent = `Attempt ${attempts}: ${correctCount} correct`;
-    const checkedScore = Math.round((correctCount / slots.children.length) * 100);
     if (attempts === 1) {
         score = Math.round((correctCount / slots.children.length) * 100);
         localStorage.setItem("game1", score);
