@@ -380,47 +380,6 @@ body:not(.homepage-page) .nav-links a:focus-visible {
 
 @media (max-width: 600px) {
     body:not(.homepage-page) .nav-links a { padding: 13px 14px; }
-}body:not(.homepage-page) .site-header {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding: 18px 0 0;
-    background: #fff;
-}
-
-body:not(.homepage-page) .site-header h1 {
-    width: min(1120px, calc(100% - 40px));
-    margin: 0 auto;
-    padding: 0 0 16px;
-}
-
-body:not(.homepage-page) .site-nav {
-    width: 100%;
-    background: #123456;
-}
-
-body:not(.homepage-page) .nav-links {
-    box-sizing: border-box;
-    width: max-content;
-    min-width: 100%;
-    justify-content: space-evenly;
-    gap: 0;
-    padding: 0 12px;
-}
-
-body:not(.homepage-page) .nav-links a {
-    display: block;
-    padding: 15px 18px;
-    color: #fff;
-    text-align: center;
-    text-decoration: none;
-}
-
-body:not(.homepage-page) .nav-links a:hover,
-body:not(.homepage-page) .nav-links a:focus-visible {
-    color: #fff;
-    background: #254b72;
-}
-
 /* Game 1 stays centered as the viewport or browser zoom changes. */
 .game1-page #main {
     width: min(1100px, calc(100% - 32px));
@@ -559,3 +518,72 @@ body:not(.homepage-page) .nav-links a:focus-visible {
     .homepage-page .nav-links a { padding: 13px 14px; }
     .homepage-page #main { width: calc(100% - 28px); gap: 16px; margin: 24px auto 40px; }
 }
+
+/* Game 2 sample and RGB controls */
+.game2-page #main {
+    width: min(1100px, calc(100% - 40px));
+    margin: 36px auto;
+    text-align: center;
+}
+
+.game2-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+    align-items: stretch;
+    gap: 22px;
+    margin: 24px 0;
+}
+
+.game2-sample-panel,
+.game2-slider-panel {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid #e1e7ee;
+    border-radius: 14px;
+    background: #f5f8fb;
+}
+
+.game2-sample-panel {
+    display: flex;
+    align-items: center;
+}
+
+.game2-page #card {
+    width: 100%;
+    max-width: none;
+    min-height: 260px;
+    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgb(24 35 50 / 10%);
+    text-align: left;
+}
+
+.game2-slider-panel {
+    display: grid;
+    align-content: center;
+    gap: 22px;
+}
+
+.game2-slider-control {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+}
+
+.game2-slider-control label { margin: 0; }
+.game2-slider-control input[type="range"] { width: 100%; margin: 0; }
+
+.game2-results { text-align: center; }
+.game2-results p { margin: 10px 0; }
+.game2-ratio { font-size: 1.5rem; font-weight: 700; }
+.game2-navigation { margin: 14px 0; }
+
+@media (max-width: 720px) {
+    .game2-page #main { width: calc(100% - 28px); margin: 24px auto; }
+    .game2-workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .game2-page #card { min-height: 220px; }
+    .game2-slider-panel { gap: 18px; }
+}
+
