@@ -23,14 +23,27 @@ let currentSuggestion = "";
 function showResult(li, label, target, ratio) {
     if (ratio >= target) {
         li.textContent = `✔ ${label} (${target}:1)`;
+        li.classList.remove("checker-result-fail");
+        li.classList.add("checker-result-pass");
     } else {
         li.textContent = `✖ ${label} (${target}:1)`;
+        li.classList.remove("checker-result-pass");
+        li.classList.add("checker-result-fail");
     }
+}
+function showColorValues(input, output) {
+    const rgb = hexToRgb(input.value);
+    output.textContent = `RGB ${rgb.join(", ")} · HEX ${input.value.toUpperCase()}`;
 }
 function update() {
     const textColor = textColorInput.value;
     const backgroundColor = backgroundColorInput.value;
     const gradientEndColor = gradientEndInput.value;
+
+    showColorValues(textColorInput, textColorValues);
+    showColorValues(backgroundColorInput, backgroundColorValues);
+    showColorValues(gradientEndInput, gradientEndValues)；
+    
     preview.style.color = textColor;
 
     let ratio = contrast(textColor, backgroundColor);
