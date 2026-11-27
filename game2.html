@@ -26,22 +26,38 @@
     </header>
     <main id="main">
         <h2>Game 2</h2>
-        <div id="card">
-            <p id="card-text">card-text</p>
-        </div>
-        <label for="red">Red</label>
-        <input type="range" id="red" min="0" max="255" value="0">
-        <label for="green">Green</label>
-        <input type="range" id="green" min="0" max="255" value="0">
-        <label for="blue">Blue</label>
-        <input type="range" id="blue" min="0" max="255" value="0">
-        <p id="ratio"></p>
-        <p id ="status"></p>
-        <button id="prev">Previous</button>
-        <button id="next">Next</button>
+        <section class="game2-workspace" aria-label="Adjust poster text colour">
+            <div class="game2-sample-panel">
+                <div id="card">
+                    <p id="card-text">card-text</p>
+                </div>
+            </div>
+            <div class="game2-slider-panel">
+                <div class="game2-slider-control">
+                    <label for="red">Red</label>
+                    <input type="range" id="red" min="0" max="255" value="0">
+                </div>
+            <div class="game2-slider-control">
+                    <label for="green">Green</label>
+                    <input type="range" id="green" min="0" max="255" value="0">
+                </div>
+                <div class="game2-slider-control">
+                    <label for="blue">Blue</label>
+                    <input type="range" id="blue" min="0" max="255" value="0">
+                 </div>
+            </div>
+        </section>
+        <section class="game2-results" aria-live="polite">
+            <p id="ratio"></p>
+            <p id ="status"></p>
+            <div class="game2-navigation">
+                <button id="prev">Previous</button>
+                <button id="next">Next</button>
+            </div>
         <p id="question-number"></p>
         <p id="solved-number"></p>
         <div hidden id="next-block"><a href="game3.html">Next</a></div>
+        </section>
     </main>
     <script src="js/color.js"></script>
     <script src="js/game2.js"></script>
