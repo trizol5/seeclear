@@ -4,6 +4,8 @@ console.log("PDF.js worker ready");
 const textColorInput = document.getElementById("text-color");
 const backgroundColorInput = document.getElementById("background-color");
 const contrastRatioOutput = document.getElementById("contrast-ratio");
+const textColorValues = document.getElementById("text-color-values");
+const backgroundColorValues = document.getElementById("background-color-values");
 const aaNormalOutput = document.getElementById("aa-normal");
 const aaLargeOutput = document.getElementById("aa-large");
 const aaaOutput = document.getElementById("aaa");
