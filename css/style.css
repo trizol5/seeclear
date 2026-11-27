@@ -336,6 +336,141 @@ footer{
     #age-chart { max-width: 280px; }
     .age-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: .92rem; }
 }
+/* Shared full-width navigation for every page that has the site header. */
+body:not(.homepage-page) .site-header {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 18px 0 0;
+    background: #fff;
+}
+
+body:not(.homepage-page) .site-header h1 {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 0 0 16px;
+}
+
+body:not(.homepage-page) .site-nav {
+    width: 100%;
+    background: #123456;
+}
+
+body:not(.homepage-page) .nav-links {
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    justify-content: space-evenly;
+    gap: 0;
+    padding: 0 12px;
+}
+
+body:not(.homepage-page) .nav-links a {
+    display: block;
+    padding: 15px 18px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+body:not(.homepage-page) .nav-links a:hover,
+body:not(.homepage-page) .nav-links a:focus-visible {
+    color: #fff;
+    background: #254b72;
+}
+
+@media (max-width: 600px) {
+    body:not(.homepage-page) .nav-links a { padding: 13px 14px; }
+}body:not(.homepage-page) .site-header {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 18px 0 0;
+    background: #fff;
+}
+
+body:not(.homepage-page) .site-header h1 {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 0 0 16px;
+}
+
+body:not(.homepage-page) .site-nav {
+    width: 100%;
+    background: #123456;
+}
+
+body:not(.homepage-page) .nav-links {
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    justify-content: space-evenly;
+    gap: 0;
+    padding: 0 12px;
+}
+
+body:not(.homepage-page) .nav-links a {
+    display: block;
+    padding: 15px 18px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+body:not(.homepage-page) .nav-links a:hover,
+body:not(.homepage-page) .nav-links a:focus-visible {
+    color: #fff;
+    background: #254b72;
+}
+
+/* Game 1 stays centered as the viewport or browser zoom changes. */
+.game1-page #main {
+    width: min(1100px, calc(100% - 32px));
+    margin: 36px auto;
+    text-align: center;
+}
+
+.game1-page #game-container {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.game1-page #map-area { margin-inline: auto; }
+.game1-page #mtr-choices { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.game1-page #mtr-choices button { margin: 0; }
+.game1-page #history { width: fit-content; margin: 0 auto; text-align: left; }
+
+.score-popup {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(10 25 43 / 48%);
+}
+
+.score-popup[hidden] { display: none; }
+.score-popup-card {
+    width: min(420px, 100%);
+    padding: 28px;
+    border: 1px solid #d7e0ea;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgb(10 25 43 / 24%);
+    color: #182332;
+    font-size: 1.2rem;
+    font-weight: 650;
+    text-align: center;
+}
+
+.score-popup-card p { margin: 0; }
+
+@media (max-width: 600px) {
+    .game1-page #main { width: calc(100% - 24px); margin: 24px auto; }
+    .game1-page #mtr-slots > div { width: clamp(54px, 17vw, 78px); min-height: 28px; padding: 2px; font-size: .6rem; }
+}
+
 /* Homepage-only layout */
 .homepage-page {
     margin: 0;
@@ -424,4 +559,3 @@ footer{
     .homepage-page .nav-links a { padding: 13px 14px; }
     .homepage-page #main { width: calc(100% - 28px); gap: 16px; margin: 24px auto 40px; }
 }
-
