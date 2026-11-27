@@ -29,7 +29,7 @@ if (played === 0) {
     if (average >= 90) {
         gradeElement.textContent = "Colour Champion";
     } else if (average >= 70) {
-        gradeElement.textContent = "";
+        gradeElement.textContent = "Good Eye";
     } else {
         gradeElement.textContent = "Keep Practising";
     }
