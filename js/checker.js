@@ -184,7 +184,6 @@ async function loadFile(file) {
     const img = new Image();
 
     img.onload = function () {
-      console.log("Image loaded");
       ctx.canvas.width = img.width;
       ctx.canvas.height = img.height;
       ctx.drawImage(img, 0, 0);

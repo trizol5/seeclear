@@ -1,48 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
     <title>Game1 - SeeClear</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-<body class="game1-page">
+  <body class="game1-page">
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
-        <h1>SeeClear</h1>
-        <nav class="site-nav">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="game1.html">Game1</a></li>
-                <li><a href="background.html">Why it matters</a></li>
-                <li><a href="game2.html">Game2</a></li>
-                <li><a href="game3.html">Game3</a></li>
-                <li><a href="ending.html">Ending</a></li>
-                <li><a href="checker.html">Checker</a></li>
-            </ul>
-        </nav>
+      <h1>SeeClear</h1>
+      <nav class="site-nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="game1.html">Game1</a></li>
+          <li><a href="background.html">Why it matters</a></li>
+          <li><a href="game2.html">Game2</a></li>
+          <li><a href="game3.html">Game3</a></li>
+          <li><a href="ending.html">Ending</a></li>
+          <li><a href="checker.html">Checker</a></li>
+        </ul>
+      </nav>
     </header>
     <main id="main">
-        <h2>Game 1: Color Contrast Challenge</h2>
-        <p>In this game, you will choose correct mtr railway name based on their colors(processed)，which follow the colors from visually impaired community.</p>
-        <p>Tip: Click on a railway name, and then click the corresponding space in the map. </p>
-        <div id="game-container">
-            <div id="map-area">
-                <img src="img/HK-MTRmap.jpg" alt="Hong Kong MTR system map">
-                <div id="mtr-slots"></div>
-            </div>
-            <div id="mtr-choices"></div>
-            <button id="check-button">Check</button>
-            <p id="result"></p>
-            <div hidden id="next-block"><a href="background.html">Next</a></div>
-            <button id="reset-button">Reset</button>
-            <ol id="history"></ol>
+      <h2>Game 1: Color Contrast Challenge</h2>
+      <p>
+        In this game, you will choose correct mtr railway name based on their
+        colors(processed)，which follow the colors from visually impaired
+        community.
+      </p>
+      <p>
+        Tip: Click on a railway name, and then click the corresponding space in
+        the map.
+      </p>
+      <div id="game-container">
+        <div id="map-area">
+          <img src="img/HK-MTRmap.jpg" alt="Hong Kong MTR system map" />
+          <div id="mtr-slots"></div>
         </div>
+        <div id="mtr-choices"></div>
+        <button id="check-button">Check</button>
+        <p id="result"></p>
+        <label for="panic">Panic level</label>
+        <progress id="panic" max="10"></progress>
+        <p id="panic-text" hidden></p>
+        <div hidden id="next-block">
+          <p id="summary"></p>
+          <a href="background.html">Next</a>
+        </div>
+        <button id="reset-button">Reset</button>
+        <ol id="history"></ol>
+      </div>
     </main>
-    <script src="js/game1.js">
-    </script>
-</body>
-
+    <script src="js/game1.js"></script>
+  </body>
 </html>
