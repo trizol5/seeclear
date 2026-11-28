@@ -78,13 +78,12 @@ checkButton.addEventListener("click", function () {
       slot.classList.add("wrong");
       panic++;
     }
-
-    progress.value = panic;
-    if (panic >= 3) {
-      panicText.hidden = false;
-      panicText.textContent =
-        "This is how lost a colour-blind passenger can feel at a busy station.";
-    }
+  }
+  progress.value = panic;
+  if (panic >= 3) {
+    panicText.hidden = false;
+    panicText.textContent =
+      "This is how lost a colour-blind passenger can feel at a busy station.";
   }
   attempts++;
 
